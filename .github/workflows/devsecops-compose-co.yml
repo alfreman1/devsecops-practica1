@@ -14,7 +14,12 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v4
 
-    # 2. Preparar Docker
+    # 2. Preparar Node.js y Docker
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: "20"
+
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v3
 
