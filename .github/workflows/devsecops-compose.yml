@@ -4,7 +4,7 @@ on:
   push:
     branches: [ "main" ]
   pull_request:
-
+    
 jobs:
   devsecops:
     runs-on: ubuntu-latest
@@ -36,7 +36,7 @@ jobs:
         cd api-gateway
         npm ci
         npm test
-
+      
     # 4. Build – Construir imágenes Docker
     - name: Build images with Docker Compose
       run: docker compose build
@@ -64,13 +64,12 @@ jobs:
         image-ref: api-gateway:latest
         severity: CRITICAL
         exit-code: 1
-
 # 6. CD – Levantar sistema (solo si todo pasó)
     - name: Deploy with Docker Compose
       if: success()
       run: docker compose up -d
 
-    # 7. Smoke tests (API Gateway)
+  # 7. Smoke tests (API Gateway)
     - name: Smoke test API Gateway
       if: success()
       run: |
